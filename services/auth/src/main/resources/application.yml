@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: auth-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+logging:
+  level:
+    root: INFO
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-change-me-please-change-me}
+    accessTtlSeconds: 900
+    refreshTtlSeconds: 1209600
+  password:
+    algorithm: ${PASSWORD_ALGO:bcrypt}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
